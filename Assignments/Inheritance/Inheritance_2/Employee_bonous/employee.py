@@ -37,6 +37,7 @@ class Employee(ABC):
         self.__id = id 
         
         self.__salary = salary
+
     
     @abstractmethod
     def calculate_bonous(self):
@@ -47,7 +48,9 @@ class Employee(ABC):
 
     def __str__(self):
         return f"{self.__id} : {self.__name} : {self.__salary}"
-        
+    def __repr__(self):
+        return self.__str__()
+
     def display_details(self):
         print(f"Name : {self.__name}")
         print(f"Salary : {self.__salary}")
@@ -60,12 +63,15 @@ class Developer(Employee):
 
     def calculate_bonous(self):
         bonous = self.get_salary() *(20/100)
-        return bonous 
+
+        def __str__(self):
+            return self.bonous
+            
 
 class Manager(Employee):
     def calculate_bonous(self):
         bonous = self.get_salary() *(35/100)
-        return bonous 
+        return self.bonous
 
 class Intern(Employee):
     def calculate_bonous(self):

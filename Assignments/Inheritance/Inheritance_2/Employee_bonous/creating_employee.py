@@ -9,5 +9,3 @@ employees = [dev,man,inte]
 
 store_data(employees)
 emp = fetch_data()
-
-print(emp)
