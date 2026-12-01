@@ -26,20 +26,37 @@ class Shape(ABC):
     def draw(self):
         pass 
     
-    @abstractmethod
-    def area(self):
-        pass 
-
+ 
 
 class Circle(Shape):
     def __init__(self):
         self.__radius = float(input("Enter the radius here : "))
 
     
-    def area(self):
-        return math.pi*(self.__radius**2)
     
     def draw(self):
         t = turtle.Turtle()
         t.circle(self.__radius)
-        
+
+class Triangle(Shape):
+    def __init__(self):
+        self.__side_1= int(input("Enter side 1 : "))
+
+    def draw(self):
+        t = turtle.Turtle()
+
+        for _ in range(3):
+            t.forward(self.__side_1)
+            t.left(120)
+
+
+
+class Hexagon(Shape):
+    def __init__(self):
+        self.__side = int(input("Enter the side length of hexagon : "))
+
+    def draw(self):
+        t = turtle.Turtle()
+        for _ in range(6):
+            t.forward(self.__side)
+            t.left(60)
