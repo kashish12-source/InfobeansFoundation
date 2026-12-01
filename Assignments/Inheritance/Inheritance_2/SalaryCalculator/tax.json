@@ -1,0 +1,23 @@
+[
+    {
+        "category": "Freelancer",
+        "name": "kashish",
+        "aeg": 24,
+        "salary_lakhs": 3400000.0,
+        "tax": 2380000.0
+    },
+    {
+        "category": "Private Employee",
+        "name": "keshav ",
+        "aeg": 25,
+        "salary_lakhs": 3450000.0,
+        "tax": 24.15
+    },
+    {
+        "category": "Government Employee",
+        "name": "piyush ",
+        "aeg": 23,
+        "salary_lakhs": 6400000.0,
+        "tax": 44.8
+    }
+]
