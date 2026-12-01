@@ -57,7 +57,7 @@ class VegFood(FoodItems):
         for key in self.__order.values():
             __total+=key
 
-        __gst = __total*0.18
+        __gst = __total*0.05
         __final_bill = __total - __gst
         return __gst, __final_bill
 
@@ -97,7 +97,7 @@ class NonVeg(FoodItems):
         for key in self.__order.values():
             __total +=key
         
-        __gst = __total *(0.18)
+        __gst = __total *(0.12)
         __final_bill = __total - __gst
         return __gst , __final_bill
     
