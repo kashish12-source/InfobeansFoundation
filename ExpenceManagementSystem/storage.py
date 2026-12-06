@@ -24,7 +24,21 @@ def store_expense(obj):
     if os.path.exists("expense.json") and os.path.getsize("expense.json") >0:
         with open("expense.json", "r") as f:
             data = json.load(f)
-    data.append(obj.to_dict())
+    data.append(obj)
     with open("expense.json","w") as f :
         json.dump(data,f,indent = 4)
         print("Expense Added successfully")
+
+def fetch_expense():
+    try:
+        with open("expense.json","r")as f:
+            return json.load(f)
+    except EOFError as e:
+        print("Data ended here")
+    except OSError as e:
+        print(e)
+
+def save_all_expense(data):
+    with open("expense.json","w") as f:
+        json.dump(data,f,indent = 4)
+        
