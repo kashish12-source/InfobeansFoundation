@@ -1,14 +1,18 @@
 # from Assignments.FunctionsAssigment.ResultManangement import calculate_total
-from Registration import Validate
+from Registration import Validate,Register
+
 from storage import store_expense,fetch_expense,save_all_expense
 
 class Expenses:
     def __init__(self,id ):
         self.__id = id
         self.__validate = False
+        self.__user = None
         v= Validate(self.__id)
-        if v.validate_user():
+        user = v.validate_user()
+        if user :
             self.__validate = True
+            self.__user = user
             print("User is validate successfully")
         else:
             print("User is not valid ")
@@ -84,12 +88,26 @@ class Expenses:
 
     
     def expenseAnalysis(self):
-        pass
+        if not self.__validate:
+            print("User is not valid")
+            return
+
+        salary = self.__user.get("salary", 0)
+        total = 0
+        data = fetch_expense() or []
+
+        for item in data:
+            if item.get("id") == self.__id:
+                for key, val in item.items():
+                    if key != "id":
+                        total += val
+
+        print(f"Total Expenses: {total}")
+        print(f"Salary: {salary}")
+        print(f"Remaining Balance: {salary - total}")
+        return total
+            
 
     
-# e = Expenses(101)
-# e.addExpense()
-# e.deleteExpenses()
-# e.updateExpenses()
 
-# e.viewExpenses()
+

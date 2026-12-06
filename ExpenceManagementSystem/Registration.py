@@ -18,9 +18,9 @@ class Register:
     def __str__(self):
         return f"Name : {self.__name}\nID : {self.__id}\nContact : {self.__contact}\nSalary : {self.__salary}"
 
-    def ger_sala(self):
+    def get_sala(self):
         return self.__salary
-        
+
 
 class Validate:
     def __init__(self,id):

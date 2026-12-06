@@ -1,12 +1,14 @@
 [
     {
-        "name": "kashish",
+        "name": "kashish vishnoi",
         "contact": "7489619180",
-        "id": 101
+        "id": 101,
+        "salary": 300000.0
     },
     {
-        "name": "piyush",
-        "contact": "8999798689",
-        "id": 102
+        "name": "piyush pushpad",
+        "contact": "7900790076",
+        "id": 102,
+        "salary": 400000.0
     }
 ]
