@@ -19,14 +19,21 @@ class Deadlock:
     def task1(self):
         self.__lock.acquire()
         print("Lock 1 is acquired")
+        self.__lock.release()
         self.__lock1.acquire()
         print("Lock 2 is acquired")
+        self.__lock1.release()
+
     
     def task2(self):
         self.__lock.acquire()
         print("Lock 1 is acquired by task2")
+        self.__lock.release()
+
         self.__lock1.acquire()
         print("Lock 2 is acquired by task2")
+        self.__lock1.release()
+        
     
 d = Deadlock()
 t1 = Thread(target=d.task1)
