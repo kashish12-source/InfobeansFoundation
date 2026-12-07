@@ -24,6 +24,7 @@ class Upto20(Thread):
         self.printing()
 
 
+
 t1 = Upto20()
 t2 = Upto10()
 
@@ -32,5 +33,10 @@ t1.name = "t1"
 
 t1.start()
 t2.start()
+
+t1.join()
+t2.join()
+print("Main thread completed ")
+
 
     
