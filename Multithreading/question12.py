@@ -25,11 +25,9 @@ class BankAccount:
         self.__lock.release()
 
     def display(self):
-        
+        self.__lock.acquire()
         return self.__balance
-
-        
-
+        self.__lock.release()
 
     def withdraw(self,amount):
         self.__lock.acquire()
@@ -40,7 +38,7 @@ class BankAccount:
             print("Withdraw successful")
             left= self.display()
             print(f"The amount left in the account is: {left}")
-            
+
         self.__lock.release()
 
 c = BankAccount(10000)
