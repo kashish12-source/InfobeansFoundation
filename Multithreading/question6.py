@@ -5,7 +5,7 @@
 # - Roll number.
 # - Marks.
 
-from threading import Thread,current_thread
+from threading import Thread
 
 class Student:
 
