@@ -1,0 +1,7 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/PDBC_practice/venv/Scripts/python.exe",
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}/PDBC_practice/venv/Lib/site-packages"
+    ],
+    "python.terminal.activateEnvironment": true
+}
