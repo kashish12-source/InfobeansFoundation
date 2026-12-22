@@ -1,0 +1,12 @@
+Details about the project 
+-------------------------------------------------------------------------------------------------
+- Register and the login page 
+- Add income and expenses.
+- Categorize expenses (Food, Travel, Shopping, Education).
+- Set monthly budgets.
+- Generate monthly expense reports.
+- Identify the highest spending category.
+- Save all transactions in JSON files.
+
+------------------------------------------------------------------------------------------------
+
