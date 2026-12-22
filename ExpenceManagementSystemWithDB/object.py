@@ -7,6 +7,10 @@ from crudOperations import Expenses
 # v.validate_user()
 
 e = Expenses(1)
-e.display_category()
+# e.display_category()
 
-e.addExpense()
+# e.addExpense()
+# e.deleteExpenses()
+e.viewExpenses()
+
+e.expenseAnalysis()
