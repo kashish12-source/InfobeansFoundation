@@ -1,5 +1,4 @@
-from configparser import Error
-from mysql.connector import pooling 
+from mysql.connector import pooling, Error
 
 def get_pool():
     pool = None

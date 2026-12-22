@@ -1,6 +1,7 @@
 # from Assignments.FunctionsAssigment.ResultManangement import calculate_total
 from Registration import Validate,Register
 from db import get_pool
+import mysql.connector
 from storage import store_expense,fetch_expense,save_all_expense
 
 class Expenses:
@@ -22,26 +23,32 @@ class Expenses:
         
     def addExpense(self):
         pool = get_pool()
-        
-        collection = []
-        self.display_category()
-        if self.__validate:
-            while(True):
-                print("Enter 1 to add Expense")
-                print("Enter 2 if you added all your expenses")
-                choice = int(input("Enter your choice here : "))
+        try:
+                
+            if self.__validate:
+                while(True):
+                    with pool.get_connection() as con:
+                        with con.cursor(dictionary = True) as cursor:
+                            sql = "insert into expenses (u_id,e_name ,amount) values(%s,%s,%s)"
 
-                if choice == 1:
-                    expense = input("Enter your expense type here : ")
-                    amount = float(input("Enter your expense amount here : "))
-                    self.__obj = {"id": self.__id,expense : amount}
-                    collection.append(self.__obj)
-                elif choice == 2:
-                    break
-            for o in collection:
-                store_expense(o)
-        else:
-            return
+                            print("Enter 1 to add Expense")
+                            print("Enter 2 if you added all your expenses")
+                            choice = int(input("Enter your choice here : "))
+
+                            if choice == 1:
+                                expense = input("Enter your expense type here : ")
+                                amount = float(input("Enter your expense amount here : ")) 
+                                cursor.execute(sql,(self.__id,expense,amount))
+                                con.commit()
+                                print("Expense has been added successfully")
+                            else:
+                                break
+        except mysql.connector.Error as e :
+            print(e)
+            if con is not None:
+                con.rollback()
+                print("There is problem in solving an operation ")
+
 
 
     def deleteExpenses(self):
